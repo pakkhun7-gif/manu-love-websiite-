@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Story - Part 3 ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6a88,#ff99ac,#ffc3a0);
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:750px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+text-align:center;
+color:white;
+box-shadow:0 0 25px rgba(255,255,255,.35);
+animation:fadeIn 2s;
+}
+
+h1{
+font-size:42px;
+margin-bottom:25px;
+}
+
+#text{
+font-size:24px;
+line-height:40px;
+min-height:220px;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#ff4f81;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ My Heart Says...</h1>
+
+<p id="text"></p>
+
+<button onclick="nextPage()">One Last Thing 💌</button>
+
+</div>
+
+<script>
+
+const message="I don't know what the future holds... but I know one thing for sure. Every smile of yours makes my day brighter. Every moment with you feels special. And today, I just want to tell you what my heart has been hiding for so long... ❤️";
+
+let i=0;
+
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+
+type();
+
+function nextPage(){
+window.location.href="proposal.html";
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(5+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story - Chapter 1 ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#090018,#1a0033,#32004d);
+overflow:hidden;
+color:white;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/YKY28eT.png");
+animation:move 80s linear infinite;
+opacity:.5;
+}
+
+@keyframes move{
+from{background-position:0 0;}
+to{background-position:0 1000px;}
+}
+
+.card{
+position:relative;
+width:90%;
+max-width:420px;
+padding:35px;
+text-align:center;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 30px rgba(255,0,120,.4);
+z-index:2;
+}
+
+h1{
+color:#ff7eb3;
+margin-bottom:20px;
+}
+
+#text{
+font-size:20px;
+line-height:1.7;
+min-height:170px;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:#ff4f8b;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px #ff4f8b;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card">
+
+<h1>❤️ Chapter 1 ❤️</h1>
+
+<p id="text"></p>
+
+<button onclick="nextPage()">Next ➜</button>
+
+</div>
+
+<script>
+
+const message="Every beautiful story begins with a single moment... ❤️ And ours started the day I saw you. ✨";
+
+let i=0;
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(typing,45);
+
+}
+
+}
+
+typing();
+
+function nextPage(){
+
+window.location.href="story2.html";
+
+}
+
+</script>
+
+</body>
+</html>

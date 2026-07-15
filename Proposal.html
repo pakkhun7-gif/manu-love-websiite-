@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine? ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4b6e,#ff758c,#ff9a9e);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+animation:zoom 2s infinite alternate;
+}
+
+p{
+font-size:22px;
+margin-bottom:40px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:15px;
+transition:.3s;
+}
+
+#yes{
+background:#fff;
+color:#ff2e63;
+font-weight:bold;
+}
+
+#yes:hover{
+transform:scale(1.15);
+}
+
+#no{
+position:absolute;
+background:#444;
+color:white;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+#message{
+display:none;
+font-size:40px;
+margin-top:30px;
+animation:zoom 1s infinite alternate;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Will You Be Mine Forever? ❤️</h1>
+
+<p>I promise to make you smile every single day. 💖</p>
+
+<button id="yes" onclick="yesClick()">YES ❤️</button>
+
+<button id="no" onmouseover="moveNo()">NO 😅</button>
+
+<div id="message">
+💖 YAY!! You Made Me The Happiest Person Alive!! 💖
+</div>
+
+</div>
+
+<script>
+
+function moveNo(){
+
+const btn=document.getElementById("no");
+
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+
+}
+
+function yesClick(){
+
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<150;i++){
+
+setTimeout(createHeart,i*60);
+
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
